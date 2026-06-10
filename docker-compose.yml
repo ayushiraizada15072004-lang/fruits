@@ -1,0 +1,19 @@
+services:
+  backend:
+    build:
+      context: ./fruitablesbackend
+      dockerfile: Dockerfile
+    container_name: fruits-backend
+    ports:
+      - "8800:8800"
+    restart: always
+  frontend:
+    build:
+      context: ./fruitablesfronted
+      dockerfile: Dockerfile
+    container_name: fruits-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: always
